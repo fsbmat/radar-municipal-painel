@@ -14,6 +14,7 @@
 <div id="dash-root">
 <p class="site-aviso">Versão pública temporária, só para leitura. Para comentar, use a <a href="https://claude.ai/artifact/6s4yEkxeXETznFKr3sPes7" target="_blank" rel="noopener">versão no claude.ai</a> (pede uma conta gratuita).</p>
 <style>
+.lp{margin:0 0 var(--cds-gap-sm)}.lp>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:var(--cds-font-size-caption);font-weight:600;color:var(--color-fg);padding:3px 10px 3px 5px;border-radius:999px;border:1px solid light-dark(#e3c34a,#7a6420);background:light-dark(#fffbe8,#2b2610)}.lp>summary::-webkit-details-marker{display:none}.lp>summary::before{content:'';width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z' fill='%23f5c400' stroke='%238a6a00' stroke-width='1.3'/%3E%3Cpath d='M9 19h6M10 22h4' stroke='%238a6a00' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}.lp>summary:hover,.lp[open]>summary{background:light-dark(#fff3bf,#3a3214)}.lp>summary:focus-visible{outline:2px solid var(--rv-c1);outline-offset:2px}.lp-body{margin-top:var(--cds-gap-xs);padding:10px 14px;border-left:4px solid #f5c400;border-radius:6px;background:light-dark(#fffcee,#24200f);font-size:var(--cds-font-size-caption);line-height:1.5;max-width:86ch}.lp-body p,.lp-body ul{margin:0 0 6px}.lp-body ul{padding-left:18px}.lp-body li{margin:2px 0}.lp-tit{font-weight:700;margin-top:8px!important}.lp-sec:first-child .lp-tit{margin-top:0!important}
 .rv{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1100px}
 .rv h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
 .rv h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-heading);margin:0 0 var(--cds-gap-xs)}
@@ -80,7 +81,7 @@
 .rv-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
 .rv-muted{fill:var(--color-fg-muted)}
 .rv-tabs button[aria-selected=true]{color:var(--color-fg);border-bottom-color:var(--color-fg)}
-.rv-chart rect.rv-hit{fill:transparent}
+.rv-chart .rv-hit{fill:transparent}
 .rv-sinal{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:11px;font-weight:600;line-height:1;color:var(--color-panel);vertical-align:-3px}
 .rv-sinal.rv-ok{background:var(--color-ok)}
 .rv-sinal.rv-atencao{background:var(--color-warn)}
@@ -148,6 +149,7 @@
     <section class="rv-sec" id="destino">
       <h2>Pra onde foi o dinheiro?</h2>
       <p class="rv-say dash-skeleton" data-draw="destino-frase" data-source="destino">—</p>
+      <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-destino" data-source="destino">—</div></details>
       <div class="rv-chart" data-draw="destino" data-source="destino"></div>
       <details>
         <summary>A conta de cada área</summary>
@@ -170,6 +172,7 @@
       <select class="dash-select" id="rv-ano-comp" aria-label="Ano da comparação"><option value="2025">2025</option><option value="2024">2024</option></select>
     </div>
     <p class="rv-say">Gasto por morador em cada área. Cada linha cinza vai da cidade que menos gastou até a que mais gastou naquela área. O tracinho marca a cidade do meio do grupo, e a bolinha é Viçosa. <b>Clique numa área</b> para ver, logo abaixo, todas as cidades em ordem.</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-comparacao" data-source="comparacao">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Viçosa</span><span><i class="rv-tick" data-swatch="fg"></i>Cidade do meio do grupo (mediana)</span><span><i data-swatch="grid"></i>Da que menos gastou à que mais gastou</span></div>
     <div class="rv-chart" data-draw="comparacao" data-source="comparacao"></div>
     <p class="rv-note">Previdência e Saneamento aparecem em cinza porque nem toda cidade tem instituto de previdência ou serviço de água próprios, e aí a comparação engana.</p>
@@ -262,6 +265,7 @@
   <section class="rv-sec" id="em-anos">
     <h2>Ano a ano</h2>
     <p class="rv-say dash-skeleton" data-draw="em-anos-frase" data-source="em_resumo">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-em-anos" data-source="em_resumo">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Prefeituras e fundos municipais</span><span><i data-swatch="1"></i>Entidades e empresas sediadas nas cidades</span></div>
     <div class="rv-chart dash-skeleton" data-draw="em-anos" data-source="em_resumo"></div>
     <div class="rv-src" data-draw="src-em_resumo" data-source="em_fontes"></div>
@@ -270,6 +274,7 @@
   <section class="rv-sec" id="em-cidades">
     <h2>Quanto cada Prefeitura recebeu, por morador</h2>
     <p class="rv-say dash-skeleton" data-draw="em-cid-frase" data-source="em_cidades">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-em-cid-chart" data-source="em_cidades">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Emendas à Prefeitura e fundos, por morador</span><span><i class="rv-tick" data-swatch="fg"></i>Cidade do meio (mediana)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="em-cid-chart" data-source="em_cidades"></div>
     <p class="rv-note">Clique numa barra para ver os pagamentos daquela cidade no ano.</p>
@@ -350,6 +355,7 @@
   <section class="rv-sec" id="est-cidades">
     <h2>Quanto cada Prefeitura recebeu do Estado, por morador</h2>
     <p class="rv-say dash-skeleton" data-draw="est-cid-frase" data-source="est_cidades">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-est-cid-chart" data-source="est_cidades">—</div></details>
     <div class="rv-legend"><span><i data-swatch="2"></i>Emendas estaduais pagas à Prefeitura e ao Fundo Municipal de Saúde, por morador</span><span><i class="rv-tick" data-swatch="fg"></i>Cidade do meio (mediana)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="est-cid-chart" data-source="est_cidades"></div>
     <p class="rv-note">Clique numa barra para ver as emendas daquela cidade no ano.</p>
@@ -436,6 +442,7 @@
     </div>
     <p class="rv-say dash-skeleton" data-draw="pe-cid-frase" data-source="pe_cidades">—</p>
     <p class="rv-note" data-draw="pe-cid-nota" data-source="pe_cidades"></p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-pe-cid-chart" data-source="pe_cidades">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Valor pago no ano, por morador</span><span><i class="rv-tick" data-swatch="fg"></i>Cidade do meio (mediana)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="pe-cid-chart" data-source="pe_cidades"></div>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -454,6 +461,7 @@
   <section class="rv-sec" id="pe-bolsa">
     <h2>Bolsa Família: quantos recebem</h2>
     <p class="rv-say dash-skeleton" data-draw="pe-bf-frase" data-source="pe_bolsa">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-pe-bf-chart" data-source="pe_bolsa">—</div></details>
     <div class="rv-legend"><span><i data-swatch="3"></i>Parcelas do Bolsa Família no mês, por mil moradores</span><span><i class="rv-tick" data-swatch="fg"></i>Cidade do meio (mediana)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="pe-bf-chart" data-source="pe_bolsa"></div>
     <p class="rv-note">Um só mês, o último publicado pela CGU quando coletamos; não muda com o seletor de ano. Mais parcelas por morador indica mais famílias de baixa renda inscritas, não gasto da Prefeitura: o dinheiro é federal e vai direto às famílias.</p>
@@ -499,6 +507,7 @@
       <span data-draw="ge-cid-sel" data-source="ge_amostra"></span>
     </div>
     <p class="rv-say dash-skeleton" data-draw="ge-frase" data-source="ge_cidades">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-ge-chart" data-source="ge_cidades">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Gasto da cidade, dentro do esperado</span><span><i class="rv-dot" data-swatch="1"></i>Fora do esperado (acima ou abaixo)</span><span><i class="rv-tick" data-swatch="fg"></i>Valor esperado para o perfil</span><span><i data-swatch="grid"></i>Faixa de 90%</span></div>
     <div class="rv-chart dash-skeleton" data-draw="ge-chart" data-source="ge_cidades"></div>
     <p class="rv-note">Clique numa área para ver, logo abaixo, a série de 2016 a 2025 e todas as cidades. Previdência e Saneamento ficam de fora: dependem de a cidade ter instituto de previdência ou serviço de água próprios, e aí o perfil não explica o gasto.</p>
@@ -512,6 +521,7 @@
     </div>
     <h3 class="rv-h3">De 2016 a 2025, por morador, em reais de hoje</h3>
     <p class="rv-say dash-skeleton" data-draw="ge-serie-frase" data-source="ge_serie">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-ge-serie" data-source="ge_serie">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>A cidade escolhida</span><span><i data-swatch="fg"></i>Cidade do meio das 50 (mediana)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="ge-serie" data-source="ge_serie"></div>
     <p class="rv-note">Valores corrigidos pela inflação (IPCA), para dar para comparar anos. Em 2023 o IBGE não publicou população dos municípios: sem ela não dá para dividir por morador, e o ano fica em branco.</p>
@@ -533,6 +543,7 @@
   <section class="rv-sec" id="ge-avancado" hidden>
     <h2 class="dash-skeleton" data-draw="ge-mod-tit" data-source="ge_modelo">—</h2>
     <p class="rv-say dash-skeleton" data-draw="ge-mod-frase" data-source="ge_modelo">—</p>
+    <details class="lp"><summary>Como ler o modelo</summary><div class="lp-body dash-skeleton" data-draw="lp-ge-coef" data-source="ge_modelo ge_cidades">—</div></details>
     <div class="rv-tablewrap">
       <table class="rv-static">
         <thead><tr><th>Termo</th><th class="num">Coeficiente (b)</th><th class="num">Erro-padrão</th><th class="num">t = b ÷ EP</th></tr></thead>
@@ -540,6 +551,7 @@
       </table>
     </div>
     <h3 class="rv-h3">Esperado × observado, as cidades da amostra</h3>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-ge-disp" data-source="ge_cidades">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Cidade</span><span><i class="rv-dot" data-swatch="1"></i>A cidade escolhida</span><span><i class="rv-tick" data-swatch="fg"></i>Linha em que gastou = esperado</span></div>
     <div class="rv-chart dash-skeleton" data-draw="ge-disp" data-source="ge_cidades"></div>
     <p class="rv-note">Escala logarítmica nos dois eixos. Acima da linha, a cidade gastou mais do que o perfil indica; abaixo, menos. O esperado de cada ponto vem do modelo sem aquela cidade (validação deixando uma de fora), por isso o desenho mostra o erro real de previsão.</p>
@@ -611,10 +623,12 @@
     </div>
     <p class="rv-say">A Lei de Responsabilidade Fiscal limita o gasto com pessoal (salários, encargos, aposentados pagos pelo município e terceirizados que substituem servidores) a <b>54% da receita corrente líquida</b> na Prefeitura e <b>6%</b> na Câmara. Antes disso há dois avisos: o <b>alerta</b> (90% do limite) e o <b>prudencial</b> (95%), a partir do qual a cidade não pode dar aumento, criar cargo nem contratar, salvo exceções da lei.</p>
     <p class="rv-say dash-skeleton" data-draw="lei-pes-frase" data-source="lei_pessoal">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-lei-pes-chart" data-source="lei_pessoal">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Gasto com pessoal ÷ receita corrente líquida, 12 meses</span><span><i class="rv-tick" data-swatch="fg"></i>Alerta, prudencial e limite</span></div>
     <div class="rv-chart dash-skeleton" data-draw="lei-pes-chart" data-source="lei_pessoal"></div>
     <h3 class="rv-h3 dash-skeleton" data-draw="lei-serie-tit" data-source="lei_pessoal">—</h3>
     <div class="rv-tools"><select class="dash-select" id="rv-lei-cid" aria-label="Cidade da série"><option value="3171303" selected>Viçosa</option></select></div>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-lei-serie" data-source="lei_pessoal">—</div></details>
     <div class="rv-chart dash-skeleton" data-draw="lei-serie" data-source="lei_pessoal" style="min-height:220px"></div>
     <p class="rv-note">Linhas tracejadas: alerta e prudencial; linha cheia: o limite. * Ano ainda aberto: vale o último relatório publicado. Ponto vazado com "?": relatório cuja receita não bate com o balanço do ano; fica fora da linha.</p>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -637,6 +651,7 @@
     </div>
     <p class="rv-say">O art. 29-A da Constituição limita o gasto total da Câmara a uma fatia das receitas de impostos do município no ano anterior: <b>7%</b> em cidades de até 100 mil moradores, <b>6%</b> até 300 mil, <b>5%</b> até 500 mil. Passar do teto é crime de responsabilidade do prefeito, se repassar a mais, e do presidente da Câmara, se gastar a mais.</p>
     <p class="rv-say dash-skeleton" data-draw="lei-cam-frase" data-source="lei_camara">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-lei-cam-chart" data-source="lei_camara">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Gasto da Câmara ÷ teto do ano</span><span><i class="rv-tick" data-swatch="fg"></i>100% = o teto</span></div>
     <div class="rv-chart dash-skeleton" data-draw="lei-cam-chart" data-source="lei_camara"></div>
     <p class="rv-note">O gasto é a despesa empenhada na função Legislativa, como a cidade declarou nas contas anuais. O Tribunal de Contas faz a conta oficial, que pode tirar os aposentados da Câmara e fazer outros ajustes; por isso a nossa conta tende a ficar um pouco acima da oficial.</p>
@@ -677,6 +692,7 @@
     </div>
     <p class="rv-say">A Constituição manda cada município aplicar ao menos <b>15% dos impostos e transferências em saúde</b> (LC 141/2012) e <b>25% em manutenção e desenvolvimento do ensino</b> (art. 212). A lei do Fundeb manda usar ao menos <b>70% do Fundeb para pagar os profissionais da educação</b> e deixar no máximo 10% para o ano seguinte. Essas contas não estão no relatório do Tesouro: os municípios as declaram ao SIOPS (Ministério da Saúde) e ao SIOPE (FNDE), e é delas que vêm os números abaixo. Quem fica abaixo do mínimo pode ter repasses suspensos e as contas rejeitadas pelo Tribunal de Contas.</p>
     <p class="rv-say dash-skeleton" data-draw="lei-min-frase" data-source="lei_minimos">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-lei-min-chart" data-source="lei_minimos">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>% aplicado no ano</span><span><i style="background:var(--color-bad)"></i>abaixo do mínimo</span><span><i class="rv-tick" data-swatch="fg"></i>o mínimo da lei</span><span><span class="rv-sinal rv-atencao">!</span> menos de 1 ponto acima do mínimo</span></div>
     <div class="rv-chart dash-skeleton" data-draw="lei-min-chart" data-source="lei_minimos"></div>
     <p class="rv-note">É o que o próprio município declarou e homologou; a apuração oficial é do Tribunal de Contas, que pode excluir ou incluir despesas. Na saúde vale a última retransmissão do ano. Para 2020 e 2021, a Emenda Constitucional 119/2022 afastou a punição de quem não chegou a 25% em educação, desde que complete a diferença até 2023.</p>
@@ -736,6 +752,7 @@
     </div>
     <p class="rv-say">A regra é licitar: pregão ou concorrência, em que várias empresas disputam o preço. A lei admite contratar sem disputa em casos listados: <b>dispensa</b> (compras pequenas, emergências e outros casos do art. 75) e <b>inexigibilidade</b> (quando só uma empresa ou pessoa pode atender, art. 74). O <b>credenciamento</b> contrata todos os que cumprem as regras, sem disputa de preço; aparece à parte.</p>
     <p class="rv-say dash-skeleton" data-draw="cc-sem-frase" data-source="cc_modalidade">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-cc-sem-chart" data-source="cc_modalidade">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Sem licitação (dispensa, inexigibilidade)</span><span><i data-swatch="1"></i>Credenciamento</span><span><i data-swatch="2"></i>Com disputa (pregão, concorrência e outras)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="cc-sem-chart" data-source="cc_modalidade"></div>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -758,6 +775,7 @@
     </div>
     <p class="rv-say">Compras pequenas podem ser feitas por dispensa, até um limite que muda todo ano (em 2025, <b>R$ 62.725,59</b> para compras e serviços e <b>R$ 125.451,15</b> para obras e engenharia). Dividir uma compra grande em várias pequenas para caber no limite é proibido; a lei manda somar o que se gasta no ano com objetos da mesma natureza. Dois sinais disso: muitas dispensas <b>logo abaixo do limite</b>, e o <b>mesmo fornecedor</b> recebendo várias dispensas que, somadas, passam dele.</p>
     <p class="rv-say dash-skeleton" data-draw="cc-disp-frase" data-source="cc_dispensas">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-cc-disp-chart" data-source="cc_dispensas">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Dispensas por valor, pela parte do limite do ano que usaram</span><span><i class="rv-tick" data-swatch="fg"></i>O limite</span></div>
     <div class="rv-chart dash-skeleton" data-draw="cc-disp-chart" data-source="cc_dispensas"></div>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -788,6 +806,7 @@
     <h2>Os aditivos fazem o contrato crescer?</h2>
     <p class="rv-say">Depois de assinado, um contrato pode crescer por termo aditivo, mas a lei (art. 125) limita os acréscimos a <b>25% do valor inicial</b>, ou <b>50%</b> em reforma de edifício ou equipamento. Reajuste pela inflação é feito por apostilamento e não entra nessa conta.</p>
     <p class="rv-say dash-skeleton" data-draw="cc-adt-frase" data-source="cc_aditivos">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-cc-adt-chart" data-source="cc_aditivos">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Acréscimo ÷ valor inicial</span><span><i class="rv-tick" data-swatch="fg"></i>25% e 50%</span></div>
     <div class="rv-chart dash-skeleton" data-draw="cc-adt-chart" data-source="cc_aditivos"></div>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -810,6 +829,7 @@
     </div>
     <p class="rv-say">Nos três meses antes da eleição (de 6 de julho a 6 de outubro de 2024) a lei eleitoral proíbe, entre outras coisas, transferências voluntárias e publicidade, e no último ano do mandato o prefeito não pode deixar despesa sem dinheiro para pagar. Mais contratos nesse período não são ilegais em si, mas pedem atenção.</p>
     <p class="rv-say dash-skeleton" data-draw="cc-cal-frase" data-source="cc_calendario">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-cc-cal-chart" data-source="cc_calendario">—</div></details>
     <div class="rv-legend"><span><i data-swatch="0"></i>Contratos assinados no mês (mais escuro = mais contratos)</span><span><i class="rv-tick" data-swatch="fg"></i>Eleição e fim do mandato</span></div>
     <div class="rv-chart dash-skeleton" data-draw="cc-cal-chart" data-source="cc_calendario"></div>
     <div class="rv-tablewrap" style="margin-top:var(--cds-gap-md)">
@@ -869,6 +889,7 @@
     </div>
     <p class="rv-say">Cada deputado federal decide para onde vão as suas emendas individuais. É comum mandar mais para onde teve mais votos; também é legítimo mandar para onde há mais necessidade. O gráfico põe lado a lado a parte dos votos da cidade que cada um teve em 2022 e o dinheiro das emendas dele pago a quem tem sede na cidade.</p>
     <p class="rv-say dash-skeleton" data-draw="ec-voto-frase" data-source="ec_deputados">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-ec-voto-chart" data-source="ec_deputados">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Eleito em 2022</span><span><i class="rv-dot" data-swatch="2"></i>Não eleito</span></div>
     <div class="rv-chart dash-skeleton" data-draw="ec-voto-chart" data-source="ec_deputados"></div>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -891,6 +912,7 @@
     </div>
     <p class="rv-say">O Obrasgov.br, do Ministério da Gestão, reúne as obras feitas com dinheiro federal e a situação de cada uma, informada por quem executa. Marcamos as <b>paralisadas</b>, as <b>inacabadas</b> e as <b>em execução com o prazo de término já vencido</b>. Obra que passa por várias cidades (uma estrada, por exemplo) aparece em cada uma delas.</p>
     <p class="rv-say dash-skeleton" data-draw="ec-obras-frase" data-source="ec_obras">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-ec-obras-chart" data-source="ec_obras">—</div></details>
     <div class="rv-legend"><span><i data-swatch="1"></i>Paralisada ou inacabada</span><span><i data-swatch="0"></i>Em execução com prazo vencido</span><span><i data-swatch="2"></i>Sem sinal (em dia, concluída, cancelada ou só cadastrada)</span></div>
     <div class="rv-chart dash-skeleton" data-draw="ec-obras-chart" data-source="ec_obras"></div>
     <div class="rv-tools" style="margin-top:var(--cds-gap-md)">
@@ -965,6 +987,7 @@
     <h2>Saúde: gasto por morador e mortalidade infantil</h2>
     <p class="rv-say">A mortalidade infantil (bebês que morrem antes de completar 1 ano, a cada mil nascidos vivos) é um dos sinais mais usados da qualidade da atenção básica, do pré-natal e do parto. Somamos três anos, 2022 a 2024, porque em cidade pequena um óbito a mais muda muito a taxa de um ano só. Quanto mais baixo, melhor.</p>
     <p class="rv-say dash-skeleton" data-draw="rs-saude-frase" data-source="rs_saude">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-rs-saude-chart" data-source="rs_saude">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Cidade</span><span><i class="rv-dot" data-swatch="1"></i>Viçosa</span><span><i class="rv-dot" style="background:none;border:2px solid var(--rv-c0)"></i>Menos de 500 nascimentos em três anos (taxa instável)</span><span><i class="rv-tick" data-swatch="fg"></i>Mediana das 20</span></div>
     <div class="rv-chart dash-skeleton" data-draw="rs-saude-chart" data-source="rs_saude"></div>
     <div class="rv-tablewrap" style="margin-top:var(--cds-gap-md)">
@@ -991,6 +1014,7 @@
     <h2>Educação: gasto por aluno e IDEB</h2>
     <p class="rv-say">O IDEB, do INEP, junta a nota dos alunos na prova do Saeb com a taxa de aprovação, numa escala de 0 a 10. Usamos o da rede municipal nos anos iniciais do fundamental (1º ao 5º ano), a etapa que quase toda Prefeitura oferece. O gasto por aluno divide a despesa da função Educação pelas matrículas das escolas municipais; a função inclui transporte, merenda e administração. Quanto mais alto o IDEB, melhor.</p>
     <p class="rv-say dash-skeleton" data-draw="rs-educ-frase" data-source="rs_educacao">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-rs-educ-chart" data-source="rs_educacao">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Cidade</span><span><i class="rv-dot" data-swatch="1"></i>Viçosa</span><span><i class="rv-tick" data-swatch="fg"></i>Mediana das 20</span></div>
     <div class="rv-chart dash-skeleton" data-draw="rs-educ-chart" data-source="rs_educacao"></div>
     <div class="rv-tablewrap" style="margin-top:var(--cds-gap-md)">
@@ -1007,6 +1031,7 @@
     <h2>Assistência: o Bolsa Família chega a quem é pobre?</h2>
     <p class="rv-say">Quem cadastra as famílias no Cadastro Único é a Prefeitura, pelo CRAS. A família na faixa de pobreza do Bolsa Família (renda por pessoa de até R$ 218) tem direito ao programa; quando muitas cadastradas nessa faixa não recebem, pode ser cadastro desatualizado, família que ainda não entrou na folha ou fila. O Bolsa Família é pago pela União; o gasto da Prefeitura com assistência (CRAS, abrigos, benefícios eventuais) aparece dividido pelas famílias pobres cadastradas.</p>
     <p class="rv-say dash-skeleton" data-draw="rs-assist-frase" data-source="rs_assistencia">—</p>
+    <details class="lp"><summary>Como ler este gráfico</summary><div class="lp-body dash-skeleton" data-draw="lp-rs-assist-chart" data-source="rs_assistencia">—</div></details>
     <div class="rv-legend"><span><i class="rv-dot" data-swatch="0"></i>Cidade</span><span><i class="rv-dot" data-swatch="1"></i>Viçosa</span><span><i class="rv-tick" data-swatch="fg"></i>Mediana das 20</span></div>
     <div class="rv-chart dash-skeleton" data-draw="rs-assist-chart" data-source="rs_assistencia"></div>
     <div class="rv-tablewrap" style="margin-top:var(--cds-gap-md)">
@@ -2667,6 +2692,7 @@ document.getElementById('rv-cc-cal').addEventListener('change', leiRedraw(['cc-c
 <script src="ec.js"></script>
 <script src="rs.js"></script>
 <script src="lm.js"></script>
+<script src="lp.js"></script>
 </div>
 <script>dash.iniciar();</script>
 </body>
