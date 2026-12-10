@@ -150,7 +150,6 @@ lpDraw('pe-bf-chart', ['pe_bolsa'], {
 });
 
 // ===== Aba Gasto esperado =====
-const lpGeRow = (rows) => rows.find((d) => d.ibge === geEst.cid && d.codigo === geEst.area) || rows.find((d) => d.ibge === geEst.cid && d.codigo === 'total');
 lpDraw('ge-chart', ['ge_cidades'], {
   o: 'Para a cidade escolhida, quanto ela gastou por morador em cada área e quanto seria de esperar para uma cidade com o mesmo perfil: o mesmo número de moradores, o mesmo PIB por morador e a mesma densidade.',
   c: ['Cada linha é uma área, e o total vem primeiro. Cada linha tem a sua própria régua.',
@@ -162,7 +161,7 @@ lpDraw('ge-chart', ['ge_cidades'], {
   ex: (rows) => {
     const g = rows.filter((d) => d.ibge === geEst.cid); const t = g.find((d) => d.codigo === 'total'); if (!t) return null;
     const fora = g.filter((d) => d.codigo !== 'total' && d.situacao !== 'dentro do esperado').sort((a, b) => Math.abs(Math.log(b.razao)) - Math.abs(Math.log(a.razao)));
-    const lst = [`**${t.municipio}, total, ${t.ano}:** gastou ${rv.brl(t.observado, 0)} por morador; o esperado era ${rv.brl(t.esperado, 0)}, com faixa de ${rv.brl(t.minimo, 0)} a ${rv.brl(t.maximo, 0)}. A razão ${rv.brl(t.observado, 0)} ÷ ${rv.brl(t.esperado, 0)} = ${rv.num(t.razao, 2)} quer dizer ${lpVar(t.razao)} em relação ao esperado. Como o ponto cai dentro da barra cinza, a diferença é ${t.situacao === 'dentro do esperado' ? 'do tamanho que se vê entre cidades parecidas' : 'maior do que se costuma ver entre cidades parecidas'}.`];
+    const lst = [`**${t.municipio}, total, ${t.ano}:** gastou ${rv.brl(t.observado, 0)} por morador; o esperado era ${rv.brl(t.esperado, 0)}, com faixa de ${rv.brl(t.minimo, 0)} a ${rv.brl(t.maximo, 0)}. A razão ${rv.brl(t.observado, 0)} ÷ ${rv.brl(t.esperado, 0)} = ${rv.num(t.razao, 2)} quer dizer ${lpVar(t.razao)} em relação ao esperado. ${t.situacao === 'dentro do esperado' ? 'Como o ponto cai dentro da barra cinza, a diferença é do tamanho que se vê entre cidades parecidas' : 'Como o ponto cai fora da barra cinza, a diferença é maior do que se costuma ver entre cidades parecidas'}.`];
     if (fora.length) { const f = fora[0]; lst.push(`**Área mais fora da faixa:** ${f.area.toLowerCase()}, ${rv.brl(f.observado, 0)} contra ${rv.brl(f.esperado, 0)} esperados (${rv.num(f.razao, 2)}×), faixa de ${rv.brl(f.minimo, 0)} a ${rv.brl(f.maximo, 0)}.`); }
     else lst.push('Nenhuma área ficou fora da faixa esperada.');
     return lst;
