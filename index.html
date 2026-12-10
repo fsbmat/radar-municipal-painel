@@ -42,7 +42,7 @@
 .rv th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);position:sticky;top:0;background:var(--color-panel);z-index:1;white-space:nowrap}
 .rv th[data-sort]{cursor:pointer;user-select:none}
 .rv th[data-sort]:hover{color:var(--color-fg)}
-.rv th .rv-arrow{margin-left:4px}
+.rv th[aria-sort=ascending]::after{content:'\25B2';margin-left:4px}.rv th[aria-sort=descending]::after{content:'\25BC';margin-left:4px}
 .rv .num{text-align:right;white-space:nowrap}
 .rv tr.rv-row{cursor:pointer}
 .rv tr.rv-row:hover td{background:var(--cds-surface-popover)}
@@ -499,7 +499,7 @@
     <select class="dash-select" id="rv-ge-modo" aria-label="Modo de leitura"><option value="simples" selected>Modo simples</option><option value="avancado">Modo avançado (estatística)</option></select>
   </div>
   <p class="rv-lead dash-skeleton" data-draw="ge-lead" data-source="ge_resumo">—</p>
-  <p class="rv-sub">Cidades maiores, mais ricas ou mais concentradas gastam diferente por morador. Por isso comparamos cada cidade com o que seria esperado para o perfil dela: população, PIB por morador e densidade (moradores por km²). O valor esperado sai de uma regressão feita com as outras cidades da amostra, sem a própria cidade, e a faixa mostra onde 9 em cada 10 cidades com aquele perfil costumam ficar. Fora da faixa não prova nada errado: é um ponto para perguntar e conferir. Só fontes federais: Tesouro Nacional e IBGE.</p>
+  <p class="rv-sub">Cidades maiores, mais ricas ou mais concentradas gastam diferente por morador. Por isso comparamos cada cidade com o que seria esperado para o perfil dela: população, PIB por morador e densidade (moradores por km²). O valor esperado sai de uma regressão feita com as outras cidades da amostra, sem a própria cidade, e a faixa mostra onde 9 em cada 10 cidades com aquele perfil costumam ficar. Fora da faixa não prova nada errado: é um ponto para perguntar e conferir. Só fontes federais: Tesouro Nacional e IBGE. <b>Para ver a regressão</b> (a equação em logaritmo, os coeficientes e o gráfico de esperado × observado), escolha <b>Modo avançado</b> no seletor ao lado do título.</p>
 
   <section class="rv-sec" id="ge-cidade">
     <div class="rv-head">
@@ -1202,8 +1202,7 @@ window.rvGrid = (() => {
     const table = document.querySelector(`table[data-grid="${g.name}"]`);
     const ncol = table.querySelectorAll('thead th').length;
     const arrows = () => table.querySelectorAll('th[data-sort]').forEach((th) => {
-      let a = th.querySelector('.rv-arrow'); if (!a) { a = document.createElement('span'); a.className = 'rv-arrow'; th.appendChild(a); }
-      a.textContent = th.dataset.sort === g.st.sort ? (g.st.dir > 0 ? '▲' : '▼') : '';
+      th.setAttribute('aria-sort', th.dataset.sort === g.st.sort ? (g.st.dir > 0 ? 'ascending' : 'descending') : 'none');
     });
     table.querySelectorAll('th[data-sort]').forEach((th) => th.addEventListener('click', () => {
       const f = th.dataset.sort;
