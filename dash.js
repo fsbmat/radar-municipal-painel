@@ -1,5 +1,5 @@
 // Substituto mínimo do motor do painel do claude.ai, para a versão estática (GitHub Pages).
-// A página usa só dash.data(id) e dash.draw(nome[, fn]). Os dados vêm de dados/<id>.json.
+// A página usa só dash.data(id) e dash.draw(nome[, fn]). Os dados vêm de dados/<id>.json.gz.
 // Desenhos em abas escondidas esperam a aba abrir; cada desenho refaz quando os dados que leu chegam.
 window.dash = (() => {
   const dados = {};          // id -> {status, data, message}
@@ -26,8 +26,9 @@ window.dash = (() => {
     let s = dados[id];
     if (!s) {
       s = dados[id] = {status: 'loading', data: []};
-      fetch('dados/' + id + '.json')
-        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      // os dados vêm comprimidos (dados/<id>.json.gz) e são abertos aqui mesmo
+      fetch('dados/' + id + '.json.gz')
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json(); })
         .then((j) => { s.data = Array.isArray(j) ? j : (j.rows || []); s.status = 'ok'; chegou(id); })
         .catch((e) => { s.status = 'error'; s.message = String(e); console.error('dados ' + id, e); chegou(id); });
     }
