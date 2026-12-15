@@ -3,7 +3,8 @@
 window.rvC = (() => {
   const st = {cidade: null, ano: 2025, area: null};
   const nomes = new Set();          // desenhos que dependem da cidade ou do ano
-  const draw = (nome, fn) => { nomes.add(nome); dash.draw(nome, fn); };
+  // tira o cinza de "carregando" antes de cada desenho; espera() o põe de volta se ainda estiver carregando
+  const draw = (nome, fn) => { nomes.add(nome); dash.draw(nome, (el, ...a) => { el.classList.remove('dash-skeleton'); return fn(el, ...a); }); };
   const redesenha = () => {
     nomes.forEach((n) => dash.draw(n));
     Object.values(window.rvGrid ? rvGrid.grids : {}).forEach((g) => { g.st.page = 0; g.st.open = null; rvGrid.redraw(g); });
