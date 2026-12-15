@@ -113,6 +113,7 @@ window.rvP = (() => {
       const p2 = document.createElement('p'); const b2 = document.createElement('b'); b2.textContent = 'Como calculamos (exemplo desta cidade): ';
       p2.append(b2, extra || d.como_calculamos); el.append(p2);
     }
+    const o = rv.onde && rv.onde(d); if (o) el.append(o);
   };
   // rodapé de um cartão de Minas (mg_cartoes)
   const cartao = (el, id) => {
@@ -124,6 +125,7 @@ window.rvP = (() => {
     const linha = (t, v) => { if (!v) return; const p = document.createElement('p'); const b = document.createElement('b'); b.textContent = t; p.append(b, v); el.append(p); };
     linha('Fonte: ', c.fonte); linha('Como se calcula: ', c.conta); linha('Como ler: ', c.como_ler); linha('Cuidado: ', c.cuidado);
     if (c.tabelas) linha('Tabelas: ', c.tabelas);
+    const o = rv.onde && rv.onde({}, id); if (o) el.append(o);
   };
   const pct = (v, d = 1) => (v == null ? '—' : rv.num(v, d) + '%');
   const eixoX = (g, x, H, fmt, n) => g.append('g').attr('transform', `translate(0,${H})`).call(d3.axisBottom(x).ticks(n || 6).tickFormat(fmt)).call((s) => s.select('.domain').attr('stroke', RVK.grade));

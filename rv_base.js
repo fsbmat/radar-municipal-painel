@@ -85,6 +85,65 @@ window.rv = (() => {
   };
   const LINKS = [['fonte_url', 'registro na fonte ↗'], ['fonte_url_receita', 'receita no Tesouro ↗'], ['fonte_url_populacao', 'população no IBGE ↗'],
                  ['fonte_lei', 'lei ou base legal ↗']];
+  // "Onde conferir no dado original": planilha, versão, colunas e como achar a linha (mg_fontes, de config/painel_fontes.csv)
+  let fIdx = null, fRows = null;
+  const fontes = () => {
+    const r = dash.data('mg_fontes');
+    if (r.status !== 'ok') return null;
+    if (fRows !== r.data) {
+      fRows = r.data; fIdx = {plan: {}, ver: {}, uso: {}};
+      r.data.forEach((x) => {
+        if (x.tipo === 'planilha') fIdx.plan[x.chave] = x;
+        else if (x.tipo === 'versao') fIdx.ver[x.chave + '|' + (x.ano == null ? '' : x.ano)] = x.versao;
+        else if (x.tipo === 'uso') (fIdx.uso[x.uso] = fIdx.uso[x.uso] || []).push(x);
+      });
+      Object.values(fIdx.uso).forEach((l) => l.sort((a, b) => a.ordem - b.ordem));
+    }
+    return fIdx;
+  };
+  const onde = (d, uso) => {
+    const F = fontes(); const lista = F && F.uso[uso || d.q || d.uso];
+    if (!lista) return null;
+    const st = window.rvC ? rvC.st : {};
+    const ibge = String(d.ibge || st.cidade || ''); const ano = d.ano || d.ano_eleicao || st.ano;
+    const ctx = ibge ? {ibge, ib6: ibge.slice(0, 6), ano} : {ibge: '<código IBGE da cidade>', ib6: '<6 primeiros dígitos do IBGE>', ano};
+    // {campo} vira o valor da linha ou da escolha; se faltar algum, a frase não aparece (nunca um nome pela metade)
+    const fill = (t) => {
+      let falta = false;
+      const s = String(t || '').replace(/\{(\w+)\}/g, (m, k) => {
+        let v = d[k] != null && d[k] !== '' ? d[k] : ctx[k];
+        if (v == null || v === '') { falta = true; return m; }
+        v = String(v);
+        return v.startsWith('pf:') ? '(pessoa física: procure pelo nome)' : v;
+      });
+      return falta ? '' : s;
+    };
+    const box = document.createElement('details'); box.className = 'rv-onde';
+    const sm = document.createElement('summary');
+    sm.textContent = `Onde conferir no dado original (${lista.length} planilha${lista.length > 1 ? 's' : ''})`;
+    box.appendChild(sm);
+    lista.forEach((u) => {
+      const p = F.plan[u.chave]; if (!p) return;
+      const it = document.createElement('div'); it.className = 'rv-onde-item';
+      const linha = (rot, txt, code) => {
+        if (!txt) return;
+        const q = document.createElement('p'); const b = document.createElement('b'); b.textContent = rot;
+        q.appendChild(b);
+        if (code) { const c = document.createElement('code'); c.textContent = txt; q.appendChild(c); } else q.append(txt);
+        it.appendChild(q);
+      };
+      linha(p.orgao + ': ', fill(p.planilha), true);
+      linha('O que é: ', p.descricao);
+      linha('Colunas usadas: ', fill(u.colunas));
+      linha('Para achar a linha: ', fill(u.achar));
+      linha('Versão usada: ', F.ver[u.chave + '|' + ano] || F.ver[u.chave + '|'] || '');
+      linha('Onde baixar: ', fill(p.onde_baixar));
+      const url = fill(p.url);
+      if (safe(url)) { const l = document.createElement('div'); l.className = 'rv-links'; l.appendChild(link(url, 'abrir o portal ↗')); it.appendChild(l); }
+      box.appendChild(it);
+    });
+    return box;
+  };
   // bloco "como calculamos + fontes" de uma linha
   const how = (d, extra) => {
     const box = document.createElement('div');
@@ -94,10 +153,11 @@ window.rv = (() => {
     LINKS.forEach(([k, label]) => { if (safe(d[k])) l.appendChild(link(d[k], d[k + '_rotulo'] || label)); });
     if (d.coletado_em) { const s = document.createElement('span'); s.textContent = 'coletado em ' + d.coletado_em; l.appendChild(s); }
     box.appendChild(l);
+    const o = onde(d); if (o) box.appendChild(o);
     return box;
   };
   const fold = (s) => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  return {brl, curto, num, date, color, where, text, msg, say, measure, tooltip, svgFor, cell, tbodyMsg, key, val, safe, link, how, fold};
+  return {brl, curto, num, date, color, where, text, msg, say, measure, tooltip, svgFor, cell, tbodyMsg, key, val, safe, link, how, onde, fold};
 })();
 
 // Tabelas com busca, ordenação, páginas e linha de detalhe (como o DT do R)
