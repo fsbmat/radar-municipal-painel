@@ -86,7 +86,7 @@ lpDraw('pa-funil', {
 });
 lpDraw('cc-mod', {
   o: 'Para cada ano, a parte dos processos de compra em cada **modalidade** (pregão, dispensa, inexigibilidade…), somando 100%.',
-  c: ['Laranja = dispensa; marrom = inexigibilidade: compras **sem licitação**.', 'Clique numa barra para mudar o ano.'],
+  c: ['Tons de laranja e marrom = dispensa e inexigibilidade: compras **sem licitação**.', 'Rosa = **adesão a ata**: a Prefeitura compra pela ata de uma licitação de outro órgão.', 'Hachurado = **o cadastro da licitação não veio do TCE-MG**, e a modalidade é estimada pelo pregoeiro registrado na comissão: azul hachurado, provável pregão; roxo hachurado, outra modalidade; cinza hachurado, sem como saber. O acerto da estimativa está na conta de cada linha. Na frase acima, essas licitações contam como licitação, mas ficam fora da modalidade mais usada.', 'Clique numa barra para mudar o ano.'],
   ex: () => { const s = rvC.q('modalidade', (d) => d.ano === lpAno()).rows; if (!s.length) return null; const d = s.sort((a, b) => b.n - a.n)[0];
     return `${lpAno()}: ${rv.num(d.n)} processos de ${d.tipo.toLowerCase()} ÷ ${rv.num(d.total)} processos × 100 = **${lpP(d.pct)}**.`; },
   k: 'Conta processos, não valores: o valor das compras está quase vazio no SICOM em 2025 e 2026.',
